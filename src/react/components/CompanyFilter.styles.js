@@ -63,6 +63,29 @@ const createStyles = (palette = {}, appearance = 'legacy', home = {}, compact = 
     marginTop: 1,
   },
 
+  logoTrigger: {
+    flexDirection: 'column',
+    alignItems: 'center',
+    justifyContent: 'center',
+    minWidth: 120,
+    maxWidth: 260,
+    paddingVertical: 2,
+    paddingHorizontal: 8,
+  },
+  logoTriggerImage: {
+    width: 160,
+    height: 44,
+  },
+  logoTriggerName: {
+    color: palette.headerText,
+    fontSize: 11,
+    lineHeight: 14,
+    fontWeight: '600',
+    marginTop: 2,
+    textAlign: 'center',
+    maxWidth: 240,
+  },
+
   header: {
     flexDirection: 'row',
     justifyContent: 'space-between',

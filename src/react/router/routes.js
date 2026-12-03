@@ -38,6 +38,7 @@ import ConnectionsPage from '@controleonline/ui-common/src/react/pages/Connectio
 import FinancialHubPage from '@controleonline/ui-financial/src/react/pages/FinancialHubPage';
 import MarketplaceIntegrationPage from '@controleonline/ui-common/src/react/pages/MarketplaceIntegrationPage';
 import IntegrationConfigPage from '@controleonline/ui-common/src/react/pages/IntegrationConfigPage';
+import AiProviderConfigPage from '@controleonline/ui-common/src/react/pages/AiProviderConfigPage';
 import IntegrationsPage from '@controleonline/ui-common/src/react/pages/Integrations';
 import ManagerCategoriesPage from '@controleonline/ui-products/src/react/pages/ManagerCategoriesPage';
 import MenuCostsPage from '@controleonline/ui-products/src/react/pages/MenuCostsPage';
@@ -433,6 +434,30 @@ const managerRoutes = [
     },
   },
   {
+    name: 'AiProviderConfigPage',
+    component: AiProviderConfigPage,
+    options: {
+      headerShown: true,
+      headerBackVisible: true,
+      title: 'IA',
+      showCompanyFilter: true,
+      companyFilterMode: 'icon',
+    },
+  },
+  {
+    // Generic config screen used by the integrations catalog (Receita Federal, Sem Parar,
+    // Google Login, Cielo, New Relic, Spotify): providerKey comes in the route params.
+    name: 'IntegrationConfigPage',
+    component: IntegrationConfigPage,
+    options: {
+      headerShown: true,
+      headerBackVisible: true,
+      title: 'Integração',
+      showCompanyFilter: true,
+      companyFilterMode: 'icon',
+    },
+  },
+  {
     name: 'MarketplaceIntegrationPage',
     component: MarketplaceIntegrationPage,
     options: {
@@ -733,7 +758,7 @@ const managerRoutes = [
   {
     name: 'MenuCostsParametersPage',
     component: MenuCostsParametersPage,
-    path: 'menu-costs-page/parametros',
+    path: 'menu-costs-page/parameters',
     options: {
       headerShown: true,
       headerBackVisible: true,
@@ -748,7 +773,7 @@ const managerRoutes = [
   {
     name: 'MenuCostsIngredientsPage',
     component: MenuCostsIngredientsPage,
-    path: 'menu-costs-page/ingredientes',
+    path: 'menu-costs-page/ingredients',
     options: {
       headerShown: true,
       headerBackVisible: true,
@@ -763,7 +788,7 @@ const managerRoutes = [
   {
     name: 'MenuCostsPackagingPage',
     component: MenuCostsPackagingPage,
-    path: 'menu-costs-page/embalagens',
+    path: 'menu-costs-page/packaging',
     options: {
       headerShown: true,
       headerBackVisible: true,
@@ -778,7 +803,7 @@ const managerRoutes = [
   {
     name: 'MenuCostsResalePage',
     component: MenuCostsResalePage,
-    path: 'menu-costs-page/revenda',
+    path: 'menu-costs-page/resale',
     options: {
       headerShown: true,
       headerBackVisible: true,
@@ -793,7 +818,7 @@ const managerRoutes = [
   {
     name: 'MenuCostsSuppliersPage',
     component: MenuCostsSuppliersPage,
-    path: 'menu-costs-page/fornecedores',
+    path: 'menu-costs-page/suppliers',
     options: {
       headerShown: true,
       headerBackVisible: true,
@@ -808,7 +833,7 @@ const managerRoutes = [
   {
     name: 'MenuCostsPurchasesPage',
     component: MenuCostsPurchasesPage,
-    path: 'menu-costs-page/compras-e-evidencias',
+    path: 'menu-costs-page/purchases-and-evidence',
     options: {
       headerShown: true,
       headerBackVisible: true,
