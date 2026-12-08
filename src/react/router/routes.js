@@ -40,6 +40,7 @@ import MarketplaceIntegrationPage from '@controleonline/ui-common/src/react/page
 import IntegrationConfigPage from '@controleonline/ui-common/src/react/pages/IntegrationConfigPage';
 import AiProviderConfigPage from '@controleonline/ui-common/src/react/pages/AiProviderConfigPage';
 import KnowledgeBaseConfigPage from '@controleonline/ui-common/src/react/pages/KnowledgeBaseConfigPage';
+import AiVoiceConfigPage from '@controleonline/ui-common/src/react/pages/AiVoiceConfigPage';
 import IntegrationsPage from '@controleonline/ui-common/src/react/pages/Integrations';
 import ManagerCategoriesPage from '@controleonline/ui-products/src/react/pages/ManagerCategoriesPage';
 import MenuCostsPage from '@controleonline/ui-products/src/react/pages/MenuCostsPage';
@@ -441,6 +442,18 @@ const managerRoutes = [
       headerShown: true,
       headerBackVisible: true,
       title: 'Base de conhecimento',
+      showCompanyFilter: true,
+      companyFilterMode: 'icon',
+    },
+  },
+  {
+    // Voice of the AI answers in audio (api-whisper#19)
+    name: 'AiVoiceConfigPage',
+    component: AiVoiceConfigPage,
+    options: {
+      headerShown: true,
+      headerBackVisible: true,
+      title: 'Voz da IA',
       showCompanyFilter: true,
       companyFilterMode: 'icon',
     },
