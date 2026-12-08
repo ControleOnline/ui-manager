@@ -1,13 +1,14 @@
 {
-  "version": "1.0.29",
+  "version": "1.0.33",
   "rc": 1,
-  "branch": "rc/1.0.29-rc.1",
-  "baseMaster": "0ebde42e96d767647cf12b7eca3aae8a2e76b658",
+  "branch": "rc/1.0.33-rc.1",
+  "baseMaster": "fe4d3ffb92d4eaeb08f76813cc9d0c23d6e11e95",
+  "baseTag": "v1.0.32",
   "tasks": [
-    43
+    1805
   ],
   "frozen": true,
   "repositories": {
-    "ControleOnline/ui-manager": "2db8fb94ee4afce1ce44539800b8029b85e150a0"
+    "ControleOnline/ui-manager": "48ceafba05a02d9b8006db560aa47f16bc09ae02"
   }
 }
