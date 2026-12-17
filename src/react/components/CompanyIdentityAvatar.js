@@ -158,5 +158,5 @@ const CompanyIdentityAvatar = ({
     />
   );
 };
-export {resolveCompanyIdentityImageUrl};
+export {resolveCompanyFileField, resolveCompanyIdentityImageUrl};
 export default CompanyIdentityAvatar;
