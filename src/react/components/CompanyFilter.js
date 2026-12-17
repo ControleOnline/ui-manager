@@ -26,6 +26,7 @@ import createStyles from './CompanyFilter.styles';
 import resolveHomeAvatar from '@controleonline/../../src/components/resolveHomeAvatarUrl';
 import HomeAvatar from '@controleonline/../../src/components/HomeAvatar';
 import CompanyIdentityAvatar, {
+  resolveCompanyFileField,
   resolveCompanyIdentityImageUrl,
 } from './CompanyIdentityAvatar';
 import { inlineStyle_275_20 } from './CompanyFilter.styles';
