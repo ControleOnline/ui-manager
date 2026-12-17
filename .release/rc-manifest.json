@@ -1,15 +1,15 @@
 {
-  "version": "1.0.35",
+  "version": "1.0.37",
   "rc": 1,
-  "branch": "rc/1.0.35-rc.1",
-  "baseMaster": "40015fedb1572e6679412237068d8c83bc638803",
-  "baseTag": "v1.0.30",
+  "branch": "rc/1.0.37-rc.1",
+  "baseMaster": "677c66e0cdf839b77333febd78aac23e39dee2d0",
+  "baseTag": "v1.0.36",
   "tasks": [
-    58
+    61
   ],
   "taskRepository": "ControleOnline/ui-manager",
   "frozen": true,
   "repositories": {
-    "ControleOnline/ui-manager": "5a5c9886c7d809ef12158822f2ff6f42a6f6bbb1"
+    "ControleOnline/ui-manager": "cbf51928534b1e90a7eeeaf4b755ef52186dbc58"
   }
 }
