@@ -42,6 +42,7 @@ import AiProviderConfigPage from '@controleonline/ui-common/src/react/pages/AiPr
 import KnowledgeBaseConfigPage from '@controleonline/ui-common/src/react/pages/KnowledgeBaseConfigPage';
 import AiVoiceConfigPage from '@controleonline/ui-common/src/react/pages/AiVoiceConfigPage';
 import IntegrationsPage from '@controleonline/ui-common/src/react/pages/Integrations';
+import PriceIntelligencePage from '@controleonline/ui-common/src/react/pages/PriceIntelligencePage';
 import ManagerCategoriesPage from '@controleonline/ui-products/src/react/pages/ManagerCategoriesPage';
 import MenuCostsPage from '@controleonline/ui-products/src/react/pages/MenuCostsPage';
 import MenuCostsParametersPage from '@controleonline/ui-products/src/react/pages/MenuCostsParametersPage';
@@ -522,6 +523,17 @@ const managerRoutes = [
       headerShown: true,
       headerBackVisible: true,
       title: 'Uber',
+      showCompanyFilter: true,
+      companyFilterMode: 'icon',
+    },
+  },
+  {
+    name: 'PriceIntelligencePage',
+    component: PriceIntelligencePage,
+    options: {
+      headerShown: true,
+      headerBackVisible: true,
+      title: 'Inteligência de preços',
       showCompanyFilter: true,
       companyFilterMode: 'icon',
     },
