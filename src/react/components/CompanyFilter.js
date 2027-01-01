@@ -1,4 +1,5 @@
 import {isCompanySelectable} from '@controleonline/ui-people/src/react/utils/currentCompanySelection';
+import {useSsoCompanies} from '@controleonline/ui-people/src/react/utils/useSsoCompanies';
 import React, { useEffect, useState, useCallback, useMemo } from 'react';
 import { View, Text, TouchableOpacity, Modal, ScrollView, Animated,
   Image,
@@ -30,6 +31,9 @@ import CompanyIdentityAvatar, {
   resolveCompanyIdentityImageUrl,
 } from './CompanyIdentityAvatar';
 import { inlineStyle_275_20 } from './CompanyFilter.styles';
+
+// Texts are translation keys of the `people` store; the pt-BR text is the key and the fallback.
+const tt = (type, key) => global.t?.t?.('people', type, key) || key;
 const CompanyFilter = ({ navigation, mode, appearance = 'legacy', compact = false, wrapLabel = false, onSelectCompany, disabled = false, align = 'end' }) => {
   const Icon = appearance === 'soft' ? HomeIcon : LegacyIcon;
   const insets = useSafeAreaInsets();
@@ -40,7 +44,10 @@ const CompanyFilter = ({ navigation, mode, appearance = 'legacy', compact = fals
   const peopleActions = peopleStore.actions;
   const authGetters = authStore.getters;
   const themeGetters = themeStore.getters;
-  const { currentCompany, companies } = peopleGetters;
+  const { currentCompany, companies: localCompanies } = peopleGetters;
+  // SSO session: companies of every tenant (app-community#2331); legacy: companies/my of this tenant.
+  const ssoCompanies = useSsoCompanies();
+  const companies = ssoCompanies.enabled ? ssoCompanies.companies : localCompanies;
   const { user: authUser } = authGetters;
   const { colors: themeColors } = themeGetters;
 
@@ -58,13 +65,13 @@ const CompanyFilter = ({ navigation, mode, appearance = 'legacy', compact = fals
     ...authUser,
     name: getAvatarDisplayName(authUser),
   };
-  const firstName = currentUser?.name?.split(' ')[0] || 'Usuário';
+  const firstName = currentUser?.name?.split(' ')[0] || tt('label', 'Usuário');
   const homeAvatar = appearance === 'soft' ? resolveHomeAvatar(authUser, currentCompany) : '';
   const ProfileAvatar = appearance === 'soft' ? HomeAvatar : UserAvatar;
   const canSwitchCompany = Array.isArray(companies) && companies.length > 1;
   const headerCompanyLabel = selectedCompany?.alias ||
     selectedCompany?.name ||
-    'Selecionar empresa';
+    tt('label', 'Selecionar empresa');
 
   const brandColors = useMemo(
     () => appearance === 'soft' ? themeColors :
@@ -169,19 +176,21 @@ const CompanyFilter = ({ navigation, mode, appearance = 'legacy', compact = fals
   const handleSelectCompany = useCallback(
     company => {
       if (disabled || !isCompanySelectable(company)) return;
-      if (onSelectCompany) onSelectCompany(company);
+      if (company.sso) {
+        ssoCompanies.select(company, {localCompanies, setCurrentCompany: peopleActions.setCurrentCompany});
+      } else if (onSelectCompany) onSelectCompany(company);
       else {
         peopleActions.setCurrentCompany(company);
         setSelectedCompany(company);
       }
       closeModal();
     },
-    [peopleActions, closeModal, onSelectCompany, disabled],
+    [peopleActions, closeModal, onSelectCompany, disabled, ssoCompanies, localCompanies],
   );
 
   const renderCompanyItem = useCallback(
     company => {
-      const isSelected = selectedCompany?.id === company.id;
+      const isSelected = company.sso ? company.current : selectedCompany?.id === company.id;
       return (
         <TouchableOpacity
           key={company.id}
@@ -250,7 +259,7 @@ const CompanyFilter = ({ navigation, mode, appearance = 'legacy', compact = fals
             },
           ]}>
           <View style={styles.modalHeader}>
-            <Text style={styles.modalTitle}>Selecionar Empresa</Text>
+            <Text style={styles.modalTitle}>{tt('label', 'Selecionar empresa')}</Text>
             <TouchableOpacity onPress={closeModal}>
               <Icon name="x" size={22} color={palette.modalCloseIcon} />
             </TouchableOpacity>
@@ -292,7 +301,7 @@ const CompanyFilter = ({ navigation, mode, appearance = 'legacy', compact = fals
             source={logoSource}
             style={styles.logoTriggerImage}
             resizeMode="contain"
-            accessibilityLabel={logoLabel || 'Empresa'}
+            accessibilityLabel={logoLabel || tt('label', 'Empresa')}
           />
         ) : null}
         {!!logoLabel && (
@@ -312,7 +321,7 @@ const CompanyFilter = ({ navigation, mode, appearance = 'legacy', compact = fals
             onPress={openModal}
             activeOpacity={0.85}
             accessibilityRole="button"
-            accessibilityLabel={logoLabel || 'Selecionar empresa'}
+            accessibilityLabel={logoLabel || tt('label', 'Selecionar empresa')}
             testID="company-selector-trigger">
             {logoTrigger}
           </TouchableOpacity>
@@ -383,7 +392,7 @@ const CompanyFilter = ({ navigation, mode, appearance = 'legacy', compact = fals
       <View style={styles.container}>
         <View style={styles.header}>
           <View style={wrapLabel ? {flex: 1, minWidth: 0} : undefined}>
-            <Text style={styles.greeting}>Olá, {firstName}</Text>
+            <Text style={styles.greeting}>{tt('label', 'Olá')}, {firstName}</Text>
             {canSwitchCompany ? (
               <TouchableOpacity
                 style={styles.companyRow}
@@ -395,7 +404,7 @@ const CompanyFilter = ({ navigation, mode, appearance = 'legacy', compact = fals
                 <Text style={styles.companyName}>
                   {selectedCompany?.alias ||
                     selectedCompany?.name ||
-                    'Selecionar empresa'}
+                    tt('label', 'Selecionar empresa')}
                 </Text>
                 <Icon
                   name="chevron-down"
